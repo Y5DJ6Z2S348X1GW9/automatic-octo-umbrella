@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味互动工具合集 - 好玩有趣的网页工具</title>
+    
+    <!-- CSS 模块 -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/tools.css">
+    
+    <!-- 字体和图标 -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 粒子背景容器 -->
+    <div id="particles-container"></div>
+    
+    <!-- 主导航 -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo" id="logo-img">
+                <span>趣味工具合集</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-section="home">首页</button>
+                <button class="nav-btn" data-section="color-tools">颜色工具</button>
+                <button class="nav-btn" data-section="drawing">绘画工具</button>
+                <button class="nav-btn" data-section="games">小游戏</button>
+                <button class="nav-btn" data-section="generators">生成器</button>
+                <button class="nav-btn" data-section="calculator">计算器</button>
+            </div>
+            <div class="theme-toggle">
+                <button id="theme-btn">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <main class="main-container">
+        
+        <!-- 首页部分 -->
+        <section id="home" class="section active">
+            <div class="hero-section">
+                <h1 class="hero-title">欢迎来到趣味互动世界</h1>
+                <p class="hero-subtitle">探索有趣的工具，享受创意的乐趣</p>
+                <div class="feature-grid">
+                    <div class="feature-card" data-target="color-tools">
+                        <div class="feature-icon">🎨</div>
+                        <h3>颜色工具</h3>
+                        <p>随机颜色生成，调色板制作</p>
+                    </div>
+                    <div class="feature-card" data-target="drawing">
+                        <div class="feature-icon">✏️</div>
+                        <h3>绘画工具</h3>
+                        <p>简单而强大的在线绘画</p>
+                    </div>
+                    <div class="feature-card" data-target="games">
+                        <div class="feature-icon">🎮</div>
+                        <h3>小游戏</h3>
+                        <p>记忆游戏，反应测试</p>
+                    </div>
+                    <div class="feature-card" data-target="generators">
+                        <div class="feature-icon">🎲</div>
+                        <h3>随机生成器</h3>
+                        <p>名字，引言，创意生成</p>
+                    </div>
+                    <div class="feature-card" data-target="calculator">
+                        <div class="feature-icon">🧮</div>
+                        <h3>趣味计算器</h3>
+                        <p>特殊功能的计算工具</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 颜色工具部分 -->
+        <section id="color-tools" class="section">
+            <div class="section-header">
+                <h2>🎨 颜色工具</h2>
+                <p>探索色彩的魅力，创建完美的调色板</p>
+            </div>
+            
+            <div class="tools-grid">
+                <!-- 随机颜色生成器 -->
+                <div class="tool-card">
+                    <h3>随机颜色生成器</h3>
+                    <div class="color-display" id="random-color"></div>
+                    <div class="color-info">
+                        <span id="color-hex">#FF6B6B</span>
+                        <span id="color-rgb">RGB(255, 107, 107)</span>
+                    </div>
+                    <button id="generate-color-btn" class="tool-btn">生成新颜色</button>
+                </div>
+
+                <!-- 调色板制作器 -->
+                <div class="tool-card">
+                    <h3>调色板制作器</h3>
+                    <div class="palette-container" id="color-palette"></div>
+                    <div class="palette-controls">
+                        <button id="add-to-palette" class="tool-btn">添加当前颜色</button>
+                        <button id="clear-palette" class="tool-btn secondary">清空调色板</button>
+                        <button id="save-palette" class="tool-btn">保存调色板</button>
+                    </div>
+                </div>
+
+                <!-- 颜色混合器 -->
+                <div class="tool-card">
+                    <h3>颜色混合器</h3>
+                    <div class="color-mixer">
+                        <input type="color" id="color1" value="#ff6b6b">
+                        <span class="mixer-symbol">+</span>
+                        <input type="color" id="color2" value="#4ecdc4">
+                        <span class="mixer-symbol">=</span>
+                        <div class="mixed-color" id="mixed-result"></div>
+                    </div>
+                    <button id="mix-colors" class="tool-btn">混合颜色</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 绘画工具部分 -->
+        <section id="drawing" class="section">
+            <div class="section-header">
+                <h2>✏️ 绘画工具</h2>
+                <p>释放你的创造力，画出心中的世界</p>
+            </div>
+            
+            <div class="drawing-container">
+                <div class="drawing-tools">
+                    <div class="tool-group">
+                        <label>画笔大小:</label>
+                        <input type="range" id="brush-size" min="1" max="50" value="5">
+                        <span id="brush-size-display">5</span>
+                    </div>
+                    <div class="tool-group">
+                        <label>颜色:</label>
+                        <input type="color" id="brush-color" value="#000000">
+                    </div>
+                    <div class="tool-group">
+                        <button id="clear-canvas" class="tool-btn secondary">清空画布</button>
+                        <button id="save-drawing" class="tool-btn">保存作品</button>
+                    </div>
+                </div>
+                <canvas id="drawing-canvas" width="800" height="600"></canvas>
+            </div>
+        </section>
+
+        <!-- 小游戏部分 -->
+        <section id="games" class="section">
+            <div class="section-header">
+                <h2>🎮 小游戏</h2>
+                <p>挑战你的记忆力和反应速度</p>
+            </div>
+            
+            <div class="games-grid">
+                <!-- 记忆游戏 -->
+                <div class="game-card">
+                    <h3>记忆游戏</h3>
+                    <div class="memory-game" id="memory-game">
+                        <div class="game-info">
+                            <span>分数: <span id="memory-score">0</span></span>
+                            <span>等级: <span id="memory-level">1</span></span>
+                        </div>
+                        <div class="memory-grid" id="memory-grid"></div>
+                        <button id="start-memory" class="tool-btn">开始游戏</button>
+                    </div>
+                </div>
+
+                <!-- 反应测试 -->
+                <div class="game-card">
+                    <h3>反应测试</h3>
+                    <div class="reaction-game" id="reaction-game">
+                        <div class="reaction-area" id="reaction-area">
+                            <p>点击开始测试反应速度</p>
+                        </div>
+                        <div class="reaction-result" id="reaction-result"></div>
+                        <button id="start-reaction" class="tool-btn">开始测试</button>
+                    </div>
+                </div>
+
+                <!-- 点击游戏 -->
+                <div class="game-card">
+                    <h3>疯狂点击</h3>
+                    <div class="click-game" id="click-game">
+                        <div class="click-area" id="click-area">
+                            <div class="click-target" id="click-target"></div>
+                        </div>
+                        <div class="game-stats">
+                            <span>分数: <span id="click-score">0</span></span>
+                            <span>时间: <span id="click-time">10</span>s</span>
+                        </div>
+                        <button id="start-click" class="tool-btn">开始游戏</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 生成器部分 -->
+        <section id="generators" class="section">
+            <div class="section-header">
+                <h2>🎲 随机生成器</h2>
+                <p>让随机性带来无限可能</p>
+            </div>
+            
+            <div class="generators-grid">
+                <!-- 随机名字生成器 -->
+                <div class="generator-card">
+                    <h3>随机名字生成器</h3>
+                    <div class="generator-result" id="name-result">点击生成名字</div>
+                    <div class="generator-controls">
+                        <select id="name-type">
+                            <option value="chinese">中文名字</option>
+                            <option value="english">英文名字</option>
+                            <option value="fantasy">幻想名字</option>
+                        </select>
+                        <button id="generate-name" class="tool-btn">生成名字</button>
+                    </div>
+                </div>
+
+                <!-- 随机引言生成器 -->
+                <div class="generator-card">
+                    <h3>智慧引言生成器</h3>
+                    <div class="generator-result quote-result" id="quote-result">
+                        "点击获取一句智慧的话语"
+                    </div>
+                    <button id="generate-quote" class="tool-btn">获取引言</button>
+                </div>
+
+                <!-- 随机密码生成器 -->
+                <div class="generator-card">
+                    <h3>安全密码生成器</h3>
+                    <div class="generator-result" id="password-result">点击生成密码</div>
+                    <div class="generator-controls">
+                        <label>长度: <input type="number" id="password-length" min="6" max="50" value="12"></label>
+                        <label><input type="checkbox" id="include-symbols" checked> 包含符号</label>
+                        <button id="generate-password" class="tool-btn">生成密码</button>
+                        <button id="copy-password" class="tool-btn secondary">复制</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 计算器部分 -->
+        <section id="calculator" class="section">
+            <div class="section-header">
+                <h2>🧮 趣味计算器</h2>
+                <p>不只是计算，更是探索数字的乐趣</p>
+            </div>
+            
+            <div class="calculator-container">
+                <div class="calculator">
+                    <div class="calculator-display">
+                        <div class="display-result" id="calc-result">0</div>
+                        <div class="display-expression" id="calc-expression"></div>
+                    </div>
+                    <div class="calculator-buttons">
+                        <button class="calc-btn function" onclick="clearCalculator()">C</button>
+                        <button class="calc-btn function" onclick="deleteLast()">⌫</button>
+                        <button class="calc-btn function" onclick="calculatePercentage()">%</button>
+                        <button class="calc-btn operator" onclick="addOperator('÷')">÷</button>
+                        
+                        <button class="calc-btn number" onclick="addNumber('7')">7</button>
+                        <button class="calc-btn number" onclick="addNumber('8')">8</button>
+                        <button class="calc-btn number" onclick="addNumber('9')">9</button>
+                        <button class="calc-btn operator" onclick="addOperator('×')">×</button>
+                        
+                        <button class="calc-btn number" onclick="addNumber('4')">4</button>
+                        <button class="calc-btn number" onclick="addNumber('5')">5</button>
+                        <button class="calc-btn number" onclick="addNumber('6')">6</button>
+                        <button class="calc-btn operator" onclick="addOperator('-')">-</button>
+                        
+                        <button class="calc-btn number" onclick="addNumber('1')">1</button>
+                        <button class="calc-btn number" onclick="addNumber('2')">2</button>
+                        <button class="calc-btn number" onclick="addNumber('3')">3</button>
+                        <button class="calc-btn operator" onclick="addOperator('+')">+</button>
+                        
+                        <button class="calc-btn number zero" onclick="addNumber('0')">0</button>
+                        <button class="calc-btn number" onclick="addNumber('.')">.</button>
+                        <button class="calc-btn equals" onclick="calculateResult()">=</button>
+                    </div>
+                </div>
+                
+                <div class="special-calculators">
+                    <div class="special-calc">
+                        <h4>年龄计算器</h4>
+                        <input type="date" id="birth-date">
+                        <button onclick="calculateAge()" class="tool-btn">计算年龄</button>
+                        <div id="age-result"></div>
+                    </div>
+                    
+                    <div class="special-calc">
+                        <h4>BMI计算器</h4>
+                        <input type="number" id="height" placeholder="身高(cm)">
+                        <input type="number" id="weight" placeholder="体重(kg)">
+                        <button onclick="calculateBMI()" class="tool-btn">计算BMI</button>
+                        <div id="bmi-result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 音效播放器 -->
+    <div class="sound-player" id="sound-player">
+        <button id="sound-toggle">🔊</button>
+        <div class="sound-controls">
+            <button onclick="playSound('click')">点击音效</button>
+            <button onclick="playSound('success')">成功音效</button>
+            <button onclick="playSound('error')">错误音效</button>
+        </div>
+    </div>
+
+    <!-- JavaScript 模块 -->
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/color-tools.js"></script>
+    <script src="js/drawing-tool.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/generators.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/sound-effects.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+</html>
